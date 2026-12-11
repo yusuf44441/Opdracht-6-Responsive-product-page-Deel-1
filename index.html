@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Grid: drie responsive layouts</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      gap: 16px;
+      margin: 0;
+      padding: 16px;
+      background: #f5f3ef;
+      color: #1e293b;
+      font-family: system-ui, sans-serif;
+    }
+
+    header, nav, section, aside, main, footer {
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    header {
+      grid-area: header;
+      background: #dbe6f0;
+    }
+
+    nav {
+      grid-area: nav;
+      background: #e3e9ef;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #1e293b;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section {
+      grid-area: hero;
+      background: #f9e2e0;
+    }
+
+    aside {
+      grid-area: categories;
+      background: #e3e9ef;
+    }
+
+    main {
+      grid-area: products;
+      background: #ffffff;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    main h2 {
+      grid-column: 1 / -1;
+      margin: 0 0 8px 0;
+    }
+
+    .product {
+      background: #dbe6f0;
+      border-radius: 8px;
+      padding: 32px 16px;
+      font-weight: 500;
+    }
+
+    .product:nth-of-type(3),
+    .product:nth-of-type(6) {
+      background: #f9e2e0;
+    }
+
+    footer {
+      grid-area: footer;
+      background: #182b3a;
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto 1fr auto;
+        grid-template-areas:
+          "header"
+          "nav"
+          "hero"
+          "categories"
+          "products"
+          "footer";
+      }
+
+      main {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .breakpoint::after {
+        content: "(Tablet: 2 kolommen)";
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto 1fr auto;
+        grid-template-areas:
+          "header"
+          "nav"
+          "hero"
+          "categories"
+          "products"
+          "footer";
+      }
+
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .breakpoint::after {
+        content: "(Mobiel: 1 kolom)";
+      }
+    }
+
+    @media (min-width: 901px) {
+      body {
+        grid-template-columns: 1fr 3fr;
+        grid-template-rows: auto auto auto 1fr auto;
+        grid-template-areas:
+          "header     header"
+          "nav        nav"
+          "hero       hero"
+          "categories products"
+          "footer     footer";
+      }
+
+      main {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>ByteBeat layout <small class="breakpoint"></small></h1>
+  </header>
+  <nav aria-label="Hoofdnavigatie">
+    <a href="#home">Home</a>
+    <a href="#producten">Producten</a>
+    <a href="#footer">Contact</a>
+  </nav>
+  <section><strong>Promobalk</strong> · Deze balk beslaat alle kolommen.</section>
+  <aside>
+    <h2>Categorieën</h2>
+    <p>Processors<br>Videokaarten<br>Monitoren</p>
+  </aside>
+  <main>
+    <h2>Producten — resize het venster om de kolommen te zien veranderen</h2>
+    <article class="product">Product 1</article>
+    <article class="product">Product 2</article>
+    <article class="product">Product 3</article>
+    <article class="product">Product 4</article>
+    <article class="product">Product 5</article>
+    <article class="product">Product 6</article>
+  </main>
+  <footer>Footer · ByteBeat Hardware</footer>
+</body>
+
+</html>
